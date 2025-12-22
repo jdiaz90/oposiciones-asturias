@@ -1,7 +1,3 @@
-Aquí tienes la versión actualizada de tu **README.md**. He integrado las mejoras del código (manejo de errores de la API), la documentación de las funciones y las instrucciones específicas para generar y usar el ejecutable `.exe` que necesitas.
-
----
-
 # OposicionesAsturias 🚀
 
 **OposicionesAsturias** es una herramienta en Python diseñada para automatizar la vigilancia de procesos selectivos en el **Boletín Oficial del Estado (BOE)** que afectan al Principado de Asturias.
