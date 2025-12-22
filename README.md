@@ -1,88 +1,96 @@
-# OposicionesAsturias
-
-**OposicionesAsturias** es una aplicación en Python que automatiza la consulta de oposiciones y concursos publicados en el **Boletín Oficial del Estado (BOE)** relacionados con el Principado de Asturias.
-
-El programa descarga los sumarios oficiales de los últimos días, filtra las disposiciones relevantes y muestra los resultados en una tabla clara en consola.  
-Además, permite exportar la información a un archivo Excel con formato profesional, incluyendo notas específicas como *Turno libre* o *Promoción interna* extraídas directamente del XML oficial del BOE.
+Aquí tienes la versión actualizada de tu **README.md**. He integrado las mejoras del código (manejo de errores de la API), la documentación de las funciones y las instrucciones específicas para generar y usar el ejecutable `.exe` que necesitas.
 
 ---
 
-## ✨ Funcionalidades
+# OposicionesAsturias 🚀
 
-- 📥 Descarga automática de los **sumarios del BOE** de los últimos días.
-- 🔎 Filtrado de convocatorias de la sección *Oposiciones y concursos* que mencionan Asturias.
-- 📑 Lectura del **XML completo de cada disposición** para extraer información adicional del bloque `<notas>`.
-- 📝 Identificación de notas relevantes como:
-  - *Turno libre*
-  - *Promoción interna*
-- 📊 Visualización en consola en formato tabla.
-- 📂 Exportación a Excel con:
-  - Fecha de publicación
-  - Ayuntamiento convocante
-  - Título completo de la disposición
-  - Nota de turno (*Turno libre* / *Promoción interna*)
-  - Enlace directo al BOE (hipervínculo clicable)
+**OposicionesAsturias** es una herramienta en Python diseñada para automatizar la vigilancia de procesos selectivos en el **Boletín Oficial del Estado (BOE)** que afectan al Principado de Asturias.
+
+La aplicación consulta la API de Datos Abiertos del BOE, filtra las convocatorias de la sección de "Oposiciones y concursos" y genera un informe detallado tanto en consola como en un archivo Excel profesional.
 
 ---
 
-## 📊 Ejemplo de salida en consola
+## ✨ Funcionalidades Principales
+
+* **Consulta Inteligente**: Descarga sumarios oficiales de los últimos  días (configurable).
+* **Filtrado Avanzado**: Localiza automáticamente plazas en Ayuntamientos y organismos de Asturias.
+* **Extracción de Turnos**: Accede al **XML profundo** de cada disposición para identificar si las plazas son de **Turno Libre** o **Promoción Interna**.
+* **Reporte en Consola**: Tabla scaneable con fechas, ayuntamientos y enlaces.
+* **Exportación Profesional**: Genera un archivo Excel (`.xlsx`) en el Escritorio con:
+* Formato de filas alternas (cebra) para lectura fácil.
+* Hipervínculos clicables directos al boletín.
+* Ajuste automático de columnas.
+
+
+
+---
+
+## 🛠️ Requisitos e Instalación
+
+### Para Desarrolladores (Python)
+
+1. **Clonar el repositorio**:
+```bash
+git clone https://github.com/tuusuario/OposicionesAsturias.git
+cd OposicionesAsturias
 
 ```
-📊 RESULTADOS: Oposiciones y concursos en Asturias (últimos 15 días)
-Fecha       | Ayuntamiento              | Nota turno                           | Enlace
-12/11/2025  | Ayuntamiento de Oviedo    | Turno libre: Encargado/a de Obras   | https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-12345
-12/11/2025  | Ayuntamiento de Gijón     | Promoción interna: Técnico/a        | https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-12346
+
+
+2. **Instalar dependencias**:
+```bash
+pip install requests openpyxl
+
 ```
 
----
 
-## 📂 Ejemplo de Excel generado
+3. **Ejecutar**:
+```bash
+python OposicionesAsturias.py
 
-- Encabezados destacados con fondo azul y texto blanco.  
-- Colores alternos en las filas para facilitar la lectura.  
-- Columnas ajustadas automáticamente al contenido.  
-- Hipervínculos clicables en la columna de enlace.  
+```
 
----
 
-## 🚀 Instalación y uso
 
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/tuusuario/OposicionesAsturias.git
-   cd OposicionesAsturias
-   ```
+### Para Usuarios (Ejecutable Windows)
 
-2. Instala las dependencias necesarias:
-   ```bash
-   pip install requests openpyxl
-   ```
+Si prefieres no usar Python, puedes generar el ejecutable siguiendo estos pasos:
 
-3. Ejecuta el programa:
-   ```bash
-   python oposiciones_asturias.py
-   ```
+1. Instala PyInstaller: `pip install pyinstaller`.
+2. Ejecuta el comando de compilación:
+```bash
+pyinstaller --onefile --console --icon="icono.ico" --name="OposicionesAsturias" OposicionesAsturias.py
 
-4. El programa mostrará los resultados en consola y te preguntará si deseas exportarlos a Excel.
+```
+
+
+3. Encontrarás el programa en la carpeta `dist/`.
 
 ---
 
-## 🎯 Público objetivo
+## 📊 Estructura del Informe (Excel)
 
-- **Opositores**: localizar rápidamente convocatorias en Asturias.
-- **Administraciones públicas**: seguimiento de procesos selectivos.
-- **Profesionales del sector jurídico y educativo**: disponer de información organizada y exportable.
+El archivo generado en el escritorio incluye las siguientes columnas:
+
+| Columna | Descripción |
+| --- | --- |
+| **Fecha** | Día de publicación en el BOE. |
+| **Ayuntamiento** | Nombre del ente convocante (extraído mediante Regex). |
+| **Título Completo** | Descripción oficial de la plaza o escala. |
+| **Nota Turno** | Detalle extraído del XML (Libre/Promoción). |
+| **Enlace** | Vínculo directo para abrir la disposición oficial. |
 
 ---
 
-## 📌 Próximas mejoras
+## 📂 Estructura del Proyecto
 
-- Soporte para más comunidades autónomas.
-- Descarga automática de las bases completas desde el BOPA.
-- Filtros avanzados por tipo de plaza o cuerpo.
+* `OposicionesAsturias.py`: Código fuente documentado.
+* `icono.ico`: Icono personalizado para el ejecutable.
+* `readme.md`: Documentación del proyecto.
+* `dist/`: Carpeta que contendrá el archivo `.exe` tras la compilación.
 
 ---
 
 ## 📄 Licencia
 
-Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo `LICENSE` para más detalles.
+Este proyecto está bajo la Licencia MIT. Siéntete libre de usarlo, modificarlo y compartirlo.
